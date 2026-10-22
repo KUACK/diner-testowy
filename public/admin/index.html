@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Diner — panel obsługi</title>
+
+    <link rel="stylesheet" href="./styles.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+    <script defer src="./config.js"></script>
+    <script defer src="./app.js"></script>
+</head>
+
+<body>
+    <main class="container">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">DINER / ŚRODOWISKO TESTOWE</p>
+                <h1>Panel obsługi</h1>
+            </div>
+
+            <button id="logout-button" class="secondary" hidden>
+                Wyloguj
+            </button>
+        </header>
+
+        <p id="status" role="status" aria-live="polite">
+            Sprawdzanie sesji…
+        </p>
+
+        <section id="login-section" class="card login-card" hidden>
+            <h2>Zaloguj się</h2>
+            <p>Użyj konta obsługi utworzonego w Supabase.</p>
+
+            <form id="login-form">
+                <label for="email">Adres e-mail</label>
+                <input id="email" type="email" autocomplete="username" required>
+
+                <label for="password">Hasło</label>
+                <input id="password" type="password" autocomplete="current-password" required>
+
+                <button id="login-button" type="submit">
+                    Zaloguj
+                </button>
+            </form>
+        </section>
+
+        <section id="panel-section" hidden>
+            <div class="toolbar">
+                <div>
+                    <h2>Pozycje menu</h2>
+                    <p id="user-info"></p>
+                </div>
+
+                <button id="refresh-button" class="secondary">
+                    Odśwież listę
+                </button>
+            </div>
+
+            <div class="card table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nazwa</th>
+                            <th>Cena</th>
+                            <th>Jednostka</th>
+                            <th>Minimalna ilość</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-body"></tbody>
+                </table>
+
+                <p id="empty-message" hidden>
+                    Nie ma jeszcze produktów.
+                </p>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
