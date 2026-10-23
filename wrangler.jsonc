@@ -1,4 +1,8 @@
 {
+  "vars": {
+    "TEAM_DOMAIN": "https://TWOJ-ZESPOL.cloudflareaccess.com",
+    "POLICY_AUD": "42e591bfa1556be3f96709191879a11f38013bb7be56cbb139bc295a55d32b19",
+  },
   "name": "diner-testowy",
   "compatibility_date": "2026-10-23",
   "main": "./src/worker.js",
