@@ -59,7 +59,22 @@ export default {
     try {
       identity = await verifyAccess(request, env);
     } catch (error) {
-      console.error("Access verification failed:", error);
+      console.error(
+        JSON.stringify({
+          message: "Access verification failed",
+          errorName: error?.name ?? null,
+          errorMessage: error?.message ?? String(error),
+          errorCode: error?.code ?? null,
+          claim: error?.claim ?? null,
+          reason: error?.reason ?? null,
+          hasAccessToken: Boolean(
+            request.headers.get("Cf-Access-Jwt-Assertion"),
+          ),
+          hasTeamDomain: Boolean(env.TEAM_DOMAIN),
+          hasPolicyAud: Boolean(env.POLICY_AUD),
+          path: url.pathname,
+        }),
+      );
 
       return json(
         { error: "Brak dostępu. Zaloguj się przez Cloudflare Access." },
