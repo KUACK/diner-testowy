@@ -1,7 +1,18 @@
 {
-  "name": "diner",
-  "compatibility_date": "2026-10-22",
+  "name": "diner-testowy",
+  "compatibility_date": "2026-10-23",
+  "main": "./src/worker.js",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api", "/api/*"],
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "diner-dev",
+      "database_id": "ff6cf081-587b-454a-8b0a-c7ef743083e7",
+      "migrations_dir": "./migrations",
+    },
+  ],
 }
