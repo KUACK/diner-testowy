@@ -81,6 +81,7 @@ export default {
         403,
       );
     }
+    g;
 
     if (request.method !== "GET") {
       return new Response(null, {
