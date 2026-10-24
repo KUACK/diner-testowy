@@ -520,3 +520,29 @@ p {
     justify-content: space-between;
   }
 }
+/* Kolumny mają zajmować pełną wysokość wspólnego rzędu */
+.contact-grid {
+  align-items: stretch;
+}
+
+/* Nagłówek na górze, godziny na dole */
+.contact-left {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.contact-left > .opening-hours {
+  margin-top: auto;
+  align-self: stretch;
+}
+
+/* Na telefonie wracamy do zwykłego odstępu */
+@media (max-width: 760px) {
+  .contact-left > .opening-hours {
+    margin-top: 24px;
+  }
+}
+.hours {
+  font-weight: 700;
+}

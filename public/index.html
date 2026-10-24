@@ -6,12 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>Diner — Bistro & Catering</title>
+    <link rel="icon" type="image/png" href="./assets/images/Logo_kolo.png">
 
     <meta name="description" content="Diner — Bistro & Catering. Poznaj nasz lokal i zapytaj o ofertę cateringową.">
 
     <meta name="theme-color" content="#f66a20">
 
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
@@ -19,13 +20,15 @@
 
     <header class="site-header">
         <div class="container header-inner">
-            <a class="brand" href="/" aria-label="Diner — strona główna">
-                <img src="/assets/images/Logo_kolo.png" alt="Diner — Bistro & Catering" width="254" height="254">
+            <a class="brand" href="./index.html" aria-label="Diner — strona główna">
+                <img src="assets/images/Logo_kolo.png" alt="Diner — Bistro & Catering" width="254" height="254">
             </a>
 
             <nav class="navigation" aria-label="Nawigacja główna">
+                <a href="#bistro">Menu</a>
                 <a href="#bistro">Bistro</a>
                 <a href="#catering">Catering</a>
+                <a href="./sala.html">Sala</a>
                 <a class="nav-contact" href="#kontakt">Kontakt</a>
             </nav>
         </div>
@@ -49,7 +52,7 @@
                 </div>
 
                 <div class="hero-banner">
-                    <img src="/assets/images/banner.jpg"
+                    <img src="assets/images/banner.jpg"
                         alt="Retro ilustracja kelnerki. Diner zaprasza na Orłowicza 4 — zawsze smacznie." width="1440"
                         height="538" fetchpriority="high">
                 </div>
@@ -140,12 +143,17 @@
 
         <section class="section contact-section" id="kontakt" aria-labelledby="contact-title">
             <div class="container contact-grid">
-                <div>
+                <div class="contact-left">
                     <p class="eyebrow">Do zobaczenia</p>
                     <h2 id="contact-title">
                         Zajrzyj do Diner.
                     </h2>
                     <p>Bistro & Catering</p>
+                    <div class="contact-card opening-hours">
+                        <h3>Godziny otwarcia</h3>
+                        <p class="hours">Poniedziałek – Piątek: 9:00 – 18:00</p>
+                        <p class="hours">Sobota: 9:00 – 15:00</p>
+                    </div>
                 </div>
 
                 <div class="contact-card">
