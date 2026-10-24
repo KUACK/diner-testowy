@@ -123,7 +123,7 @@ a:focus-visible {
 }
 
 .eyebrow {
-  margin: 0 0 18px;
+  margin: 18px 0px 0 0px;
   color: var(--muted);
   font-size: 12px;
   font-weight: 700;
