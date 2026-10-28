@@ -40,7 +40,7 @@
             <img src="assets/svg/Diner-BISTRO-lunch-cafe.svg" alt="Diner BISTRO lunch&amp;cafe" />
           </div>
           <p>Wpadnij na obiad.<br />Zostań na kawę.</p>
-          <span class="arrow" aria-hidden="true">↗</span>
+
         </div>
       </a>
       <a href="catering-home/index.html" class="offer offer-color-2" aria-label="Diner Catering Home">
@@ -59,7 +59,7 @@
             <em>Home</em>
           </div>
           <p>obiady od Ani i Krzyśka</p>
-          <span class="arrow" aria-hidden="true">↗</span>
+
         </div>
       </a>
       <a href="oferta.html?oferta=catering-business" class="offer offer-color-3" aria-label="Diner Catering Business">
@@ -75,7 +75,7 @@
               alt="Diner Catering Business" />
           </div>
           <p>Codzienny lunch.<br />Ważne spotkania.</p>
-          <span class="arrow" aria-hidden="true">↗</span>
+
         </div>
       </a>
       <a href="oferta.html?oferta=events" class="offer offer-color-4" aria-label="Diner Events">
@@ -91,7 +91,7 @@
               alt="Diner Events" />
           </div>
           <p>Organizujemy tam,<br />gdzie zapraszasz.</p>
-          <span class="arrow" aria-hidden="true">↗</span>
+
         </div>
       </a>
       <a href="oferta.html?oferta=celeb" class="offer offer-color-5" aria-label="Diner Celeb">
@@ -107,7 +107,7 @@
               alt="Diner Celeb" />
           </div>
           <p>Przyjęcia u nas.<br />W Twoim stylu.</p>
-          <span class="arrow" aria-hidden="true">↗</span>
+
         </div>
       </a>
       <a href="oferta.html?oferta=brick-hall" class="offer offer-color-6" aria-label="Brick Hall by Diner">
@@ -123,7 +123,7 @@
               alt="Brick Hall by Diner" />
           </div>
           <p>Wynajmij loft.<br />Zrób po swojemu.</p>
-          <span class="arrow" aria-hidden="true">↗</span>
+
         </div>
       </a>
     </section>
@@ -145,6 +145,71 @@
       </a>
     </div>
   </footer>
+  <script>
+    (() => {
+      const motionAllowed = window.matchMedia(
+        "(prefers-reduced-motion: no-preference)"
+      );
+
+      const hoverAvailable = window.matchMedia("(hover: hover)");
+
+      document.querySelectorAll(".offers > .offer").forEach((card) => {
+        if (card.querySelector(".card-light")) return;
+
+        const light = document.createElement("span");
+        light.className = "card-light";
+        light.setAttribute("aria-hidden", "true");
+        card.appendChild(light);
+
+        let activeAnimation = null;
+
+        card.addEventListener("pointerenter", () => {
+          if (!motionAllowed.matches || !hoverAvailable.matches) return;
+          if (activeAnimation) return;
+
+          activeAnimation = light.animate(
+            [
+              {
+                transform: "translate(-55%, 55%)",
+                opacity: 0,
+                offset: 0
+              },
+              {
+                opacity: 0.6,
+                offset: 0.18
+              },
+              {
+                opacity: 1,
+                offset: 0.35
+              },
+              {
+                opacity: 0.55,
+                offset: 0.58
+              },
+              {
+                opacity: 0.16,
+                offset: 0.78
+              },
+              {
+                transform: "translate(55%, -55%)",
+                opacity: 0,
+                offset: 1
+              }
+            ],
+            {
+              duration: 750,
+              easing: "linear",
+              iterations: 1
+            }
+          );
+
+          activeAnimation.onfinish = () => {
+            activeAnimation = null;
+          };
+        });
+      });
+    })();
+  </script>
 </body>
 
 </html>

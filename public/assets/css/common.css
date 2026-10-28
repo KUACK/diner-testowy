@@ -778,3 +778,488 @@
     }
   }
 }
+
+@layer diner-base {
+  .site-header {
+    max-width: 1280px;
+    margin: 0 auto;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .master {
+    width: 115px;
+    height: 40px;
+    object-fit: contain;
+  }
+
+  .locality {
+    font-size: 11px;
+    letter-spacing: 1.8px;
+  }
+
+  .contact-link {
+    font-size: 15px;
+    margin-left: 4px;
+    padding: 12px 0;
+  }
+
+  .quick-contact {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .quick-contact a {
+    border: 1px solid #174c4b;
+    color: #174c4b;
+    border-radius: 3px;
+    padding: 10px 15px;
+    font-size: 16px;
+  }
+
+  .site-footer {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 0 30px;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 0.9fr;
+    gap: 36px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .site-footer b {
+    font-size: 15px;
+    font-weight: 400;
+  }
+
+  .site-footer p {
+    margin: 3px 0;
+  }
+
+  .phone {
+    font-size: 22px;
+    display: block;
+    margin-top: 6px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 1200px) {
+    .site-header,
+    .site-footer {
+      margin-left: 40px;
+      margin-right: 40px;
+    }
+  }
+
+  @media (max-width: 950px) {
+    .site-footer {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .site-footer > div:first-child {
+      grid-column: 1/-1;
+    }
+
+    .quick-contact span {
+      display: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .site-header,
+    .site-footer {
+      margin-left: 20px;
+      margin-right: 20px;
+    }
+
+    .site-header {
+      height: 80px;
+      gap: 12px;
+    }
+
+    .locality {
+      display: none;
+    }
+
+    .master {
+      width: 95px;
+    }
+
+    .quick-contact a {
+      font-size: 14px;
+      padding: 9px;
+    }
+
+    .contact-link {
+      display: none;
+    }
+
+    .site-footer {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .site-footer > div:first-child {
+      grid-column: auto;
+    }
+  }
+}
+
+/* Shared typography, independent of each page's body defaults. */
+@layer diner-base {
+  .site-header,
+  .site-footer {
+    box-sizing: border-box;
+    font-family: "Lato", "Segoe UI", Arial, sans-serif;
+    font-weight: 400;
+    color: #30332f;
+  }
+  .site-header {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .site-header *,
+  .site-footer * {
+    box-sizing: border-box;
+  }
+  .site-header a,
+  .site-footer a {
+    text-decoration: none;
+  }
+}
+/* ===== Nagłówek strony głównej ===== */
+
+.site-header {
+  gap: 24px;
+}
+
+/* Lokalizacja: wyraźniejsza, ale nadal drugoplanowa */
+.site-header .locality {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 1.5px;
+  color: #174c4b;
+}
+
+/* Grupa telefonu i opisu */
+.site-header .quick-contact {
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.site-header .quick-contact > span {
+  font-size: 14px;
+  color: #52564f;
+}
+
+/* Wspólna konstrukcja obu przycisków */
+.site-header .quick-contact a,
+.site-header .contact-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 46px;
+  padding: 11px 19px;
+  border: 1px solid #174c4b;
+  border-radius: 5px;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Telefon: główne działanie */
+.site-header .quick-contact a {
+  background: #174c4b;
+  color: #f5f0e6;
+  letter-spacing: 0.3px;
+  box-shadow: 0 3px 9px rgb(23 76 75 / 12%);
+}
+
+/* Kontakt: drugie działanie */
+.site-header .contact-link {
+  margin-left: 0;
+  background: transparent;
+  color: #174c4b;
+}
+
+/* Czytelny fokus przy obsłudze klawiaturą */
+.site-header .quick-contact a:focus-visible,
+.site-header .contact-link:focus-visible {
+  outline: 3px solid #a67c37;
+  outline-offset: 4px;
+}
+
+/* Reakcja na najechanie */
+@media (hover: hover) {
+  .site-header .quick-contact a:hover {
+    background: #205b59;
+    border-color: #205b59;
+    box-shadow: 0 6px 14px rgb(23 76 75 / 20%);
+    text-decoration: none;
+  }
+
+  .site-header .contact-link:hover {
+    background: #e6e9df;
+    box-shadow: 0 4px 12px rgb(23 76 75 / 10%);
+    text-decoration: none;
+  }
+}
+
+/* Ruch tylko bez systemowego ograniczenia animacji */
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .quick-contact a,
+  .site-header .contact-link {
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-header .quick-contact a:hover,
+  .site-header .contact-link:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Mniejszy laptop / tablet */
+@media (max-width: 1100px) {
+  .site-header {
+    gap: 16px;
+  }
+
+  .site-header .quick-contact > span {
+    display: none;
+  }
+
+  .site-header .locality {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+}
+
+/* Telefon: lokalizacja zostaje, kontakt wraca do widoczności */
+@media (max-width: 600px) {
+  .site-header {
+    height: auto;
+    min-height: 80px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .site-header .locality {
+    display: block;
+    margin-left: auto;
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+  }
+
+  .site-header .quick-contact {
+    margin-left: 0;
+    flex: 1 1 auto;
+  }
+
+  .site-header .quick-contact a {
+    width: 100%;
+  }
+
+  .site-header .contact-link {
+    display: inline-flex;
+    flex: 0 0 auto;
+  }
+
+  .site-header .quick-contact a,
+  .site-header .contact-link {
+    min-height: 44px;
+    padding: 10px 15px;
+    font-size: 15px;
+  }
+}
+/* ===== Stopka strony głównej ===== */
+
+.site-footer {
+  width: calc(100% - 48px);
+  max-width: 1200px;
+  margin: 0 auto 28px;
+  padding: 28px 30px;
+
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+
+  background: #eee9de;
+  border: 1px solid #d8d2c6;
+  border-top: 3px solid #174c4b;
+  border-radius: 6px;
+
+  color: #454940;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Nazwa i dane firmy */
+.site-footer > div:first-child b {
+  display: block;
+  margin-bottom: 8px;
+
+  color: #174c4b;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.site-footer p {
+  margin: 0 0 6px;
+}
+
+/* E-mail */
+.site-footer a[href^="mailto:"] {
+  color: #174c4b;
+  text-decoration: underline;
+  text-decoration-color: #a5b5a8;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+/* Oddzielenie sekcji telefonicznych */
+.site-footer > div:nth-child(n + 2) {
+  min-width: 0;
+  padding-left: 24px;
+  border-left: 1px solid #d1ccbf;
+
+  font-size: 14px;
+  font-weight: 700;
+  color: #52564f;
+}
+
+/* Przyciski z numerami */
+.site-footer .phone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 36px;
+  max-width: 100%;
+  margin-top: 12px;
+  margin-left: 10px;
+  padding: 10px 16px;
+
+  background: #f5f0e6;
+  border: 1px solid #174c4b;
+  border-radius: 5px;
+
+  color: #174c4b;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* Widoczny fokus klawiatury */
+.site-footer a:focus-visible {
+  outline: 3px solid #a67c37;
+  outline-offset: 4px;
+}
+
+/* Spokojna reakcja na najechanie */
+@media (hover: hover) {
+  .site-footer .phone:hover {
+    background: #174c4b;
+    color: #f5f0e6;
+    box-shadow: 0 4px 12px rgb(23 76 75 / 14%);
+    text-decoration: none;
+  }
+
+  .site-footer a[href^="mailto:"]:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-footer .phone {
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+}
+
+/* Tablet: dane firmy nad dwoma kontaktami */
+@media (max-width: 950px) {
+  .site-footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .site-footer > div:first-child {
+    grid-column: 1 / -1;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #d1ccbf;
+  }
+
+  .site-footer > div:nth-child(2) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* Telefon: trzy sekcje jedna pod drugą */
+@media (max-width: 600px) {
+  .site-footer {
+    width: calc(100% - 40px);
+    margin-bottom: 20px;
+    padding: 24px 20px;
+
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .site-footer > div:first-child {
+    grid-column: auto;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .site-footer > div:nth-child(n + 2) {
+    padding: 18px 0 0;
+    border-left: 0;
+    border-top: 1px solid #d1ccbf;
+  }
+
+  .site-footer .phone {
+    display: flex;
+    width: 100%;
+    font-size: 21px;
+  }
+}
