@@ -14,7 +14,7 @@
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: Calibri, "Segoe UI", sans-serif;
+    font-family: "Lato", "Segoe UI", Arial, sans-serif;
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
   }

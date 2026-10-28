@@ -1,6 +1,22 @@
 /* Kolejnosc warstw odpowiada kolejnosci oryginalnych blokow style. */
 @layer diner-base, diner-identity, diner-theme;
 
+@font-face {
+  font-family: "Lato";
+  src: url("../fonts/Lato-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("../fonts/Lato-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer diner-base {
   :root:where(.page-inner) {
     --paper: #f5f0e6;
@@ -20,7 +36,7 @@
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: Calibri, "Segoe UI", sans-serif;
+    font-family: "Lato", "Segoe UI", Arial, sans-serif;
     font-size: 17px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;

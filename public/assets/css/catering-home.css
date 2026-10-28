@@ -22,14 +22,14 @@
     display: block;
   }
   .brand.home em {
-    font-family: Georgia, serif;
+    font-family: "Lato", "Segoe UI", Arial, sans-serif;
     font-size: 31px;
   }
   .hero-copy {
     padding: 30px 32px;
   }
   .hero-sub {
-    font-family: Georgia, serif;
+    font-family: "Lato", "Segoe UI", Arial, sans-serif;
     font-style: italic;
     font-size: 22px;
     margin: 8px 0 26px;
