@@ -1,7 +1,7 @@
 {
   "vars": {
     "TEAM_DOMAIN": "https://young-art-0ada.cloudflareaccess.com",
-    "POLICY_AUD": "42e591bfa1556be3f96709191879a11f38013bb7be56cbb139bc295a55d32b19",
+    "POLICY_AUD": "f2642c51aa4cb722fbea8880359c43d8baee6d025fdca5ee63621330cc50d72d",
   },
   "name": "diner-testowy",
   "compatibility_date": "2026-10-23",
