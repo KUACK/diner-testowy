@@ -1,0 +1,764 @@
+/* Kolejnosc warstw odpowiada kolejnosci oryginalnych blokow style. */
+@layer diner-base, diner-identity, diner-theme;
+
+@layer diner-base {
+  :root:where(.page-inner) {
+    --paper: #f5f0e6;
+    --ink: #30332f;
+    --green: #174c4b;
+    --rule: #d8d2c6;
+    --soft: #eae5d9;
+  }
+  :where(html.page-inner) * {
+    box-sizing: border-box;
+  }
+  html:where(.page-inner) {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+  }
+  :where(html.page-inner) body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Calibri, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  :where(html.page-inner) a {
+    color: inherit;
+    text-decoration: none;
+  }
+  :where(html.page-inner) a:focus-visible,
+  :where(html.page-inner) summary:focus-visible {
+    outline: 3px solid #b58e4d;
+    outline-offset: 5px;
+  }
+  :where(html.page-inner) a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  :where(html.page-inner) .top {
+    max-width: 1280px;
+    height: 88px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    border-bottom: 1px solid var(--rule);
+  }
+  :where(html.page-inner) .master {
+    width: 114px;
+    height: 39px;
+    display: block;
+    object-fit: contain;
+  }
+  :where(html.page-inner) .locality {
+    font-size: 11px;
+    letter-spacing: 1.8px;
+  }
+  :where(html.page-inner) .top-contact {
+    margin-left: auto;
+    font-size: 13px;
+  }
+  :where(html.page-inner) .top-contact strong {
+    display: inline-block;
+    margin-left: 14px;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--green);
+  }
+  :where(html.page-inner) .layout {
+    max-width: 1280px;
+    margin: 28px auto 48px;
+    display: grid;
+    grid-template-columns: 208px minmax(0, 1fr);
+    gap: 42px;
+    align-items: start;
+  }
+  :where(html.page-inner) .sidebar {
+    position: sticky;
+    top: 24px;
+    padding-top: 8px;
+  }
+  :where(html.page-inner) .sidebar summary {
+    list-style: none;
+    text-transform: uppercase;
+    letter-spacing: 1.7px;
+    font-size: 11px;
+    color: #6c7168;
+    margin-bottom: 17px;
+    pointer-events: none;
+  }
+  :where(html.page-inner) .sidebar summary::-webkit-details-marker {
+    display: none;
+  }
+  :where(html.page-inner) .sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  :where(html.page-inner) .sidebar nav > a,
+  :where(html.page-inner) .sidebar nav > span {
+    display: block;
+    padding: 11px 12px;
+    font-size: 15px;
+    line-height: 1.25;
+    border-radius: 2px;
+  }
+  :where(html.page-inner) .sidebar nav > a:first-child {
+    margin-bottom: 10px;
+    padding-left: 0;
+  }
+  :where(html.page-inner) .sidebar .current {
+    color: var(--green);
+    background: #e2e8de;
+    border-left: 3px solid var(--green);
+    padding-left: 9px;
+  }
+  :where(html.page-inner) .sidebar nav > a:hover {
+    background: #eae7dd;
+    text-decoration: none;
+  }
+  :where(html.page-inner) .menu-pending {
+    display: block;
+    margin: 17px 12px 0 0;
+    text-align: left;
+    padding: 15px 12px;
+    border: 0;
+    border-top: 1px solid var(--rule);
+    background: none;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--green);
+    opacity: 0.68;
+  }
+  :where(html.page-inner) .aside-address {
+    display: block;
+    margin: 42px 0 0 12px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  :where(html.page-inner) .aside-address span {
+    font-size: 12px;
+    color: #68746c;
+  }
+  :where(html.page-inner) main {
+    min-width: 0;
+  }
+  :where(html.page-inner) .hero {
+    display: grid;
+    grid-template-columns: 1fr 0.94fr;
+    min-height: 280px;
+    background: var(--green);
+    color: var(--paper);
+  }
+  :where(html.page-inner) .hero-copy {
+    padding: 32px 34px;
+  }
+  :where(html.page-inner) .lunch-logo {
+    width: 180px;
+    height: 83px;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+    margin-bottom: 24px;
+  }
+  :where(html.page-inner) h1 {
+    font-size: 35px;
+    line-height: 1.13;
+    font-weight: 400;
+    letter-spacing: -0.6px;
+    margin: 0;
+  }
+  :where(html.page-inner) .hero-photo {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    object-fit: cover;
+    object-position: 56% 50%;
+  }
+  :where(html.page-inner) h2 {
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.18;
+    letter-spacing: -0.4px;
+    margin: 0 0 20px;
+    color: var(--green);
+  }
+  :where(html.page-inner) h3 {
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1.25;
+    margin: 0 0 18px;
+  }
+  :where(html.page-inner) p {
+    margin: 0 0 18px;
+  }
+  :where(html.page-inner) .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.9px;
+    margin-bottom: 13px;
+    color: #69756b;
+  }
+  :where(html.page-inner) .today {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 36px;
+    padding: 32px 0 30px;
+    border-bottom: 1px solid var(--rule);
+  }
+  :where(html.page-inner) .today h2 {
+    font-size: 29px;
+    margin-bottom: 13px;
+  }
+  :where(html.page-inner) .today p {
+    font-size: 16px;
+    margin-bottom: 0;
+  }
+  :where(html.page-inner) .menu-actions {
+    padding-top: 30px;
+  }
+  :where(html.page-inner) .primary {
+    display: block;
+    padding: 14px 20px;
+    border-radius: 3px;
+    background: var(--green);
+    color: var(--paper);
+    font-size: 17px;
+    line-height: 1.35;
+    text-align: center;
+  }
+  :where(html.page-inner) .primary span {
+    display: block;
+    font-size: 14px;
+    opacity: 0.9;
+  }
+  :where(html.page-inner) .primary:hover {
+    background: #205a58;
+    text-decoration: none;
+  }
+  :where(html.page-inner) .call {
+    display: block;
+    text-align: center;
+    font-size: 14px;
+    margin: 18px 0 7px;
+  }
+  :where(html.page-inner) .call strong {
+    font-weight: 400;
+    white-space: nowrap;
+    margin-left: 7px;
+    font-size: 18px;
+  }
+  :where(html.page-inner) .menu-actions > p {
+    text-align: center;
+    font-size: 13px;
+    color: #677066;
+    line-height: 1.45;
+  }
+  :where(html.page-inner) .story {
+    padding: 48px 0;
+  }
+  :where(html.page-inner) .story-opening {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+  :where(html.page-inner) .lunch-photo {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+  }
+  :where(html.page-inner) .reading {
+    max-width: 780px;
+    margin-top: 12px;
+  }
+  :where(html.page-inner) .reading p:last-child {
+    margin-bottom: 0;
+  }
+  :where(html.page-inner) .cake {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 32px;
+    padding: 36px;
+    background: #ece7dc;
+    margin: 0 -20px;
+  }
+  :where(html.page-inner) .cake-picture {
+    padding-left: 20px;
+  }
+  :where(html.page-inner) .cake-picture img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    display: block;
+  }
+  :where(html.page-inner) .cake-picture p {
+    font-size: 12px;
+    margin: 12px 0;
+    color: #69716a;
+  }
+  :where(html.page-inner) .cake > div:nth-child(2) {
+    padding-right: 20px;
+  }
+  :where(html.page-inner) .cake h2 {
+    font-size: 29px;
+  }
+  :where(html.page-inner) .cake p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  :where(html.page-inner) .cake .cake-line {
+    grid-column: 1/-1;
+    text-align: center;
+    color: var(--green);
+    font-size: 25px;
+    line-height: 1.5;
+    margin: 5px 22px 0;
+    border-top: 1px solid #d4d0c4;
+    padding-top: 26px;
+  }
+  :where(html.page-inner) .cake-line em {
+    font-family: Georgia, serif;
+    font-size: 24px;
+  }
+  :where(html.page-inner) .breakfast {
+    padding: 45px 0 34px;
+    border-bottom: 1px solid var(--rule);
+  }
+  :where(html.page-inner) .breakfast p:last-child {
+    max-width: 780px;
+    margin-bottom: 0;
+  }
+  :where(html.page-inner) .delivery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 40px 0 46px;
+  }
+  :where(html.page-inner) .delivery h2 {
+    font-size: 29px;
+  }
+  :where(html.page-inner) .home-crosslink {
+    border-left: 1px solid var(--rule);
+    padding-left: 32px;
+  }
+  :where(html.page-inner) .home-crosslink h3 {
+    color: var(--green);
+  }
+  :where(html.page-inner) .text-link {
+    font-size: 16px;
+    color: var(--green);
+    display: inline-block;
+    border-bottom: 1px solid #9bada1;
+    padding-bottom: 3px;
+    line-height: 1.45;
+  }
+  :where(html.page-inner) .visit {
+    background: var(--green);
+    color: var(--paper);
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 32px;
+  }
+  :where(html.page-inner) .visit .eyebrow {
+    color: #c6d7c9;
+  }
+  :where(html.page-inner) .visit h2 {
+    color: var(--paper);
+    font-size: 29px;
+  }
+  :where(html.page-inner) .visit p {
+    font-size: 15px;
+  }
+  :where(html.page-inner) .route {
+    display: inline-block;
+    border-bottom: 1px solid #c8cfba;
+    font-size: 15px;
+    padding-bottom: 2px;
+  }
+  :where(html.page-inner) .visit .goodbye {
+    margin: 24px 0 0;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+  }
+  :where(html.page-inner) .hours h3 {
+    font-size: 19px;
+    margin: 0 0 18px;
+  }
+  :where(html.page-inner) .hours {
+    padding-top: 12px;
+  }
+  :where(html.page-inner) .hours dl {
+    margin: 0;
+    font-size: 15px;
+  }
+  :where(html.page-inner) .hours dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid #4b6f65;
+    padding: 11px 0;
+  }
+  :where(html.page-inner) .hours dd {
+    margin: 0;
+    white-space: nowrap;
+  }
+  :where(html.page-inner) .footer {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 0 32px;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 30px;
+    font-size: 13px;
+  }
+  :where(html.page-inner) .footer strong {
+    font-size: 15px;
+    font-weight: 400;
+  }
+  :where(html.page-inner) .footer p {
+    margin: 3px 0;
+  }
+  :where(html.page-inner) .phone {
+    font-size: 22px;
+    display: block;
+    margin-top: 6px;
+  }
+  @media (max-width: 1360px) {
+    :where(html.page-inner) .top,
+    :where(html.page-inner) .layout,
+    :where(html.page-inner) .footer {
+      margin-left: 40px;
+      margin-right: 40px;
+    }
+    :where(html.page-inner) .layout {
+      gap: 30px;
+      grid-template-columns: 190px minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 1100px) {
+    :where(html.page-inner) .layout {
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: 24px;
+    }
+    :where(html.page-inner) .sidebar nav > a,
+    :where(html.page-inner) .sidebar nav > span {
+      font-size: 14px;
+    }
+    :where(html.page-inner) .hero-copy {
+      padding: 25px;
+    }
+    :where(html.page-inner) h1 {
+      font-size: 29px;
+    }
+    :where(html.page-inner) .today {
+      grid-template-columns: 1fr;
+    }
+    :where(html.page-inner) .menu-actions {
+      padding-top: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 5px 16px;
+    }
+    :where(html.page-inner) .menu-actions > p {
+      grid-column: 2;
+      grid-row: 2;
+    }
+    :where(html.page-inner) .primary {
+      grid-row: 1/3;
+    }
+    :where(html.page-inner) .call {
+      margin: 0;
+    }
+    :where(html.page-inner) .story-opening {
+      gap: 24px;
+    }
+    :where(html.page-inner) .cake {
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+    }
+    :where(html.page-inner) .cake h2 {
+      font-size: 25px;
+    }
+    :where(html.page-inner) .cake-picture img {
+      height: 360px;
+    }
+    :where(html.page-inner) .visit {
+      grid-template-columns: 1fr;
+    }
+    :where(html.page-inner) .hours {
+      padding-top: 0;
+    }
+  }
+  @media (max-width: 760px) {
+    :where(html.page-inner) .top,
+    :where(html.page-inner) .layout,
+    :where(html.page-inner) .footer {
+      margin-left: 20px;
+      margin-right: 20px;
+    }
+    :where(html.page-inner) .top {
+      height: 76px;
+      gap: 15px;
+    }
+    :where(html.page-inner) .locality {
+      display: none;
+    }
+    :where(html.page-inner) .top-contact {
+      font-size: 0;
+    }
+    :where(html.page-inner) .top-contact strong {
+      font-size: 17px;
+      margin-left: 0;
+    }
+    :where(html.page-inner) .master {
+      width: 96px;
+    }
+    :where(html.page-inner) .layout {
+      display: block;
+      margin-top: 18px;
+    }
+    :where(html.page-inner) .sidebar {
+      position: static;
+      padding: 0;
+      margin-bottom: 20px;
+    }
+    :where(html.page-inner) .sidebar summary {
+      pointer-events: auto;
+      border: 1px solid var(--rule);
+      padding: 12px;
+      font-size: 13px;
+      letter-spacing: 0.8px;
+      margin: 0;
+    }
+    :where(html.page-inner) .sidebar summary:after {
+      content: " +";
+      float: right;
+    }
+    :where(html.page-inner) .sidebar details[open] summary:after {
+      content: " −";
+    }
+    :where(html.page-inner) .sidebar nav {
+      padding: 10px 0;
+    }
+    :where(html.page-inner) .sidebar .aside-address {
+      display: none;
+    }
+    :where(html.page-inner) .hero {
+      grid-template-columns: 1fr 1fr;
+      min-height: 228px;
+    }
+    :where(html.page-inner) .hero-copy {
+      padding: 24px 20px;
+    }
+    :where(html.page-inner) .lunch-logo {
+      width: 140px;
+      max-width: 100%;
+      height: 65px;
+      margin-bottom: 18px;
+    }
+    :where(html.page-inner) h1 {
+      font-size: 25px;
+    }
+    :where(html.page-inner) .hero-photo {
+      min-height: 228px;
+    }
+    :where(html.page-inner) .today {
+      padding: 26px 0;
+    }
+    :where(html.page-inner) .today h2 {
+      font-size: 27px;
+    }
+    :where(html.page-inner) .today p {
+      font-size: 16px;
+    }
+    :where(html.page-inner) .story {
+      padding: 32px 0;
+    }
+    :where(html.page-inner) .story-opening {
+      grid-template-columns: 1fr;
+    }
+    :where(html.page-inner) .lunch-photo {
+      height: 220px;
+      order: 2;
+    }
+    :where(html.page-inner) .reading {
+      margin-top: 22px;
+    }
+    :where(html.page-inner) .cake {
+      grid-template-columns: 1fr;
+      margin: 0;
+      padding: 22px;
+    }
+    :where(html.page-inner) .cake-picture {
+      padding: 0;
+    }
+    :where(html.page-inner) .cake-picture img {
+      height: 250px;
+    }
+    :where(html.page-inner) .cake > div:nth-child(2) {
+      padding: 0;
+    }
+    :where(html.page-inner) .cake-line {
+      font-size: 21px !important;
+      margin: 0 !important;
+    }
+    :where(html.page-inner) .cake-line em {
+      font-size: 21px;
+    }
+    :where(html.page-inner) .breakfast {
+      padding: 30px 0;
+    }
+    :where(html.page-inner) .delivery {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 30px 0;
+    }
+    :where(html.page-inner) .home-crosslink {
+      padding: 24px 0 0;
+      border-left: 0;
+      border-top: 1px solid var(--rule);
+    }
+    :where(html.page-inner) .visit {
+      padding: 24px;
+      gap: 24px;
+    }
+    :where(html.page-inner) .visit h2 {
+      font-size: 27px;
+    }
+    :where(html.page-inner) .footer {
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    :where(html.page-inner) .footer > div:first-child {
+      grid-column: 1/-1;
+    }
+  }
+  @media (max-width: 430px) {
+    :where(html.page-inner) .hero {
+      grid-template-columns: 1fr;
+    }
+    :where(html.page-inner) .hero-copy {
+      padding: 24px;
+    }
+    :where(html.page-inner) .hero-photo {
+      height: 160px;
+      min-height: 0;
+    }
+    :where(html.page-inner) .lunch-logo {
+      height: 63px;
+      width: 150px;
+      margin-bottom: 16px;
+    }
+    :where(html.page-inner) h1 {
+      font-size: 30px;
+    }
+    :where(html.page-inner) .menu-actions {
+      display: block;
+    }
+    :where(html.page-inner) .call {
+      margin-top: 18px;
+    }
+    :where(html.page-inner) .menu-actions > p {
+      margin-top: 6px;
+    }
+    :where(html.page-inner) .footer {
+      grid-template-columns: 1fr;
+    }
+    :where(html.page-inner) .footer > div:first-child {
+      grid-column: auto;
+    }
+    :where(html.page-inner) .hours dl {
+      font-size: 14px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html:where(.page-inner) {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer diner-identity {
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+  .legacy {
+    display: block;
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+  }
+  .identity-rule {
+    height: 40px;
+    width: 1px;
+    background: #bdb6a9;
+  }
+  .identity .master {
+    width: 115px;
+    height: 40px;
+  }
+  .offer:first-child .brand > img {
+    width: auto;
+    height: 43px;
+    max-width: 100%;
+  }
+  .lunch-logo {
+    width: auto;
+    height: 83px;
+    max-width: 100%;
+    object-position: left center;
+  }
+  .sidebar .current {
+    overflow-wrap: normal;
+  }
+  @media (max-width: 760px) {
+    .identity {
+      gap: 10px;
+    }
+    .legacy {
+      width: 44px;
+      height: 44px;
+    }
+    .identity-rule {
+      height: 30px;
+    }
+    .identity .master {
+      width: 85px;
+      height: 32px;
+    }
+    .top,
+    .site-header {
+      gap: 12px;
+    }
+    .top-contact strong {
+      font-size: 15px;
+    }
+    .lunch-logo {
+      width: 100%;
+      height: auto;
+      max-height: 83px;
+    }
+  }
+  @media (max-width: 380px) {
+    .identity {
+      gap: 7px;
+    }
+    .identity .master {
+      width: 72px;
+    }
+    .quick-contact a {
+      padding: 8px 6px;
+      font-size: 13px;
+    }
+  }
+}

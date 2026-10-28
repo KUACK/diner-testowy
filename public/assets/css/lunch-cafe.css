@@ -1,0 +1,6 @@
+/* Wspolny uklad i responsywnosc: common.css. Motyw Lunch & Cafe. */
+@layer diner-theme {
+  :root {
+    --green: #174c4b;
+  }
+}
