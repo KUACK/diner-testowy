@@ -314,3 +314,68 @@ main {
     display: none;
   }
 }
+/* Wspólne pole na logotyp w każdej karcie */
+.offers .offer .offer-copy .brand {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+
+  width: 100%;
+  height: 54px;
+  min-width: 0;
+}
+
+/* Wspólne, równe pole na logotyp */
+/* Load after common.css and home.css. Use with SVGs from this package. */
+.offers .offer .offer-copy {
+  grid-template-rows: 60px auto;
+}
+.offers .offer .offer-copy .brand {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  height: 60px;
+  min-width: 0;
+}
+.offers .offer .offer-copy .brand img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 60px;
+  object-fit: contain;
+  object-position: left top;
+}
+
+/* Hasła pod logotypami — bez zmiany rozmiarów SVG */
+.offers .offer .offer-copy {
+  row-gap: 14px;
+}
+
+.offers .offer .offer-copy .offer-tagline {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-align: left;
+
+  color: var(--paper, #f5f0e6);
+}
+
+.offers .offer .offer-tagline__lead,
+.offers .offer .offer-tagline__sub {
+  display: block;
+}
+
+.offers .offer .offer-tagline__lead {
+  font-weight: 400;
+}
+
+.offers .offer .offer-tagline__sub {
+  margin-top: 3px;
+  font-weight: 700;
+}

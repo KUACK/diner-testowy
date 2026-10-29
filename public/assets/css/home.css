@@ -111,13 +111,6 @@
     object-fit: contain;
     object-position: left top;
     max-width: 100%;
-    width: 211px;
-    height: 43px;
-  }
-
-  .offer:nth-child(4) .brand > img,
-  .offer:nth-child(5) .brand > img {
-    width: 172px;
   }
 
   .brand.brick > img {
