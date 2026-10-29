@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 800" width="1600" height="800">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,500;1,600&amp;display=swap');
+
+      /* OLSZTYN - powiększony krój Myriad Pro / sans-serif */
+      .city-large {
+        font-family: "Myriad Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        font-weight: 400;
+        font-size: 150px;
+        fill: #000000;
+        letter-spacing: 0.12em;
+      }
+
+      /* Nagórki - powiększony krój Adobe Garamond Pro Italic */
+      .district-large {
+        font-family: "Adobe Garamond Pro", "EB Garamond", Garamond, Georgia, serif;
+        font-style: italic;
+        font-size: 140px;
+        fill: #000000;
+        letter-spacing: 0.02em;
+      }
+    </style>
+  </defs>
+
+  <!-- PRAWA STRONA: OLSZTYN NAGÓRKI (z dużym odstępem i większym rozmiarem) -->
+  <g transform="translate(1100, 0)">
+    <!-- OLSZTYN (odpowiednik CATERING) -->
+    <text x="0" y="340" class="city-large">OLSZTYN</text>
+
+    <!-- Nagórki (odpowiednik Business) -->
+    <text x="5" y="490" class="district-large">Nagórki</text>
+  </g>
+</svg>
