@@ -225,6 +225,66 @@
       });
     })();
   </script>
+  <script>
+    (() => {
+      const heading = document.querySelector(".intro h1");
+
+      if (!heading || heading.dataset.revealReady) return;
+
+      if (
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) return;
+
+      heading.dataset.revealReady = "true";
+
+      const text = heading.textContent.trim().replace(/\s+/g, " ");
+
+      const startDelay = 1000;
+      const totalDuration = 1200;
+      const letterDuration = 220;
+
+      const letterCount = Array.from(text.replace(/\s/g, "")).length;
+      const stagger =
+        letterCount > 1
+          ? (totalDuration - letterDuration) / (letterCount - 1)
+          : 0;
+
+      const fragment = document.createDocumentFragment();
+      let letterIndex = 0;
+
+      heading.setAttribute("aria-label", text);
+
+      text.split(" ").forEach((word, wordIndex) => {
+        if (wordIndex > 0) {
+          fragment.appendChild(document.createTextNode(" "));
+        }
+
+        const wordSpan = document.createElement("span");
+        wordSpan.className = "title-word";
+        wordSpan.setAttribute("aria-hidden", "true");
+
+        Array.from(word).forEach((letter) => {
+          const letterSpan = document.createElement("span");
+
+          letterSpan.className = "title-letter";
+          letterSpan.textContent = letter;
+
+          letterSpan.style.setProperty(
+            "--letter-delay",
+            `${startDelay + letterIndex * stagger}ms`
+          );
+
+          wordSpan.appendChild(letterSpan);
+          letterIndex++;
+        });
+
+        fragment.appendChild(wordSpan);
+      });
+
+      heading.replaceChildren(fragment);
+      heading.classList.add("title-reveal");
+    })();
+  </script>
 </body>
 
 </html>

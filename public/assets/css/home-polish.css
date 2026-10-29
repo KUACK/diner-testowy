@@ -379,3 +379,51 @@ main {
   margin-top: 3px;
   font-weight: 700;
 }
+
+.nagorki {
+  font-family: "Bodoni MT", Georgia, serif;
+}
+/* Wyłączenie poprzedniej animacji nagłówka */
+.intro h1 {
+  animation: none;
+  opacity: 1;
+  transform: none;
+  filter: none;
+
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--ink, #30332f);
+}
+
+/* Słowa mogą przechodzić do kolejnego wiersza,
+   ale nie rozrywamy ich między literami */
+.intro h1 .title-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.intro h1 .title-letter {
+  display: inline-block;
+}
+
+/* Animacja działa tylko po przygotowaniu liter przez JS */
+@media (prefers-reduced-motion: no-preference) {
+  .intro h1.title-reveal .title-letter {
+    animation: diner-letter-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--letter-delay);
+  }
+}
+
+@keyframes diner-letter-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(65%);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
