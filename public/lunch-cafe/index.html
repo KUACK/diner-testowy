@@ -30,19 +30,27 @@
   <div class="layout">
     <aside class="sidebar brand-sidebar">
       <nav aria-label="Oferta Diner"><a class="brand-nav__link" href="../lunch-cafe/index.html"
-          style="--brand-accent:#174c4b"><img alt="Diner Bistro lunch i cafe" height="294"
-            src="../assets/svg/sidebar/Diner-BISTRO-lunch-cafe-czarny.svg" width="1204" /></a><a class="brand-nav__link"
-          href="../catering-home/index.html" style="--brand-accent:#a43827"><img alt="Diner Catering domowy"
-            height="294" src="../assets/svg/sidebar/Diner-Catering-obiady-od-Ani-i-Krzyska.svg" width="1204" /></a><a
-          class="brand-nav__link" href="oferta.html?oferta=catering-business" style="--brand-accent:#203e70"><img
+          style="--brand-accent:#174c4b"><span class="brand-logo"><img class="brand-logo--normal" alt="Diner Bistro lunch i cafe" height="244"
+            src="../assets/svg/sidebar/Diner-BISTRO-lunch-cafe-czarny.svg" width="1204" /><img class="brand-logo--color" aria-hidden="true" alt="" height="244"
+            src="../assets/svg/sidebar/Diner-BISTRO-lunch-cafe-czarny-kolor.svg" width="1204" /></span></a><a class="brand-nav__link"
+          href="../catering-home/index.html" style="--brand-accent:#a43827"><span class="brand-logo"><img class="brand-logo--normal" alt="Diner Catering domowy"
+            height="244" src="../assets/svg/sidebar/Diner-Catering-obiady-od-Ani-i-Krzyska.svg" width="1204" /><img class="brand-logo--color" aria-hidden="true" alt=""
+            height="244" src="../assets/svg/sidebar/Diner-Catering-obiady-od-Ani-i-Krzyska-kolor.svg" width="1204" /></span></a><a
+          class="brand-nav__link" href="../oferta.html?oferta=catering-business" style="--brand-accent:#203e70"><span class="brand-logo"><img class="brand-logo--normal"
             alt="Diner Catering Business" height="294" src="../assets/svg/sidebar/Diner-Catering-Business.svg"
-            width="1204" /></a><a class="brand-nav__link" href="../oferta.html?oferta=events"
-          style="--brand-accent:#1b5b44"><img alt="Diner Events" height="294"
-            src="../assets/svg/sidebar/Diner-Events.svg" width="1204" /></a><a class="brand-nav__link"
-          href="../oferta.html?oferta=celeb" style="--brand-accent:#732b46"><img alt="Diner Celeb" height="294"
-            src="../assets/svg/sidebar/Diner-Celeb.svg" width="1204" /></a><a class="brand-nav__link"
-          href="../oferta.html?oferta=brick-hall" style="--brand-accent:#353732"><img alt="Brick Hall by Diner"
-            height="294" src="../assets/svg/sidebar/Brick-Hall-by-Diner.svg" width="1204" /></a></nav>
+            width="1204" /><img class="brand-logo--color" aria-hidden="true"
+            alt="" height="294" src="../assets/svg/sidebar/Diner-Catering-Business-kolor.svg"
+            width="1204" /></span></a><a class="brand-nav__link" href="../oferta.html?oferta=events"
+          style="--brand-accent:#1b5b44"><span class="brand-logo"><img class="brand-logo--normal" alt="Diner Events" height="294"
+            src="../assets/svg/sidebar/Diner-Events.svg" width="1204" /><img class="brand-logo--color" aria-hidden="true" alt="" height="294"
+            src="../assets/svg/sidebar/Diner-Events-kolor.svg" width="1204" /></span></a><a class="brand-nav__link"
+          href="../oferta.html?oferta=celeb" style="--brand-accent:#732b46"><span class="brand-logo"><img class="brand-logo--normal" alt="Diner Celeb" height="294"
+            src="../assets/svg/sidebar/Diner-Celeb.svg" width="1204" /><img class="brand-logo--color" aria-hidden="true" alt="" height="294"
+            src="../assets/svg/sidebar/Diner-Celeb-kolor.svg" width="1204" /></span></a><a class="brand-nav__link"
+          href="../oferta.html?oferta=brick-hall" style="--brand-accent:#353732"><span class="brand-logo"><img class="brand-logo--normal" alt="Brick Hall by Diner"
+            height="294" src="../assets/svg/sidebar/Brick-Hall-by-Diner.svg" width="1204" /><img class="brand-logo--color" aria-hidden="true" alt=""
+            height="294" src="../assets/svg/sidebar/Brick-Hall-by-Diner-kolor.svg" width="1204" /></span></a><a
+          class="brand-nav__link" href="../index.html" style="--brand-accent:#353732">STRONA GŁÓWNA</a></nav>
     </aside>
     <main>
       <section aria-labelledby="page-title" class="hero">
@@ -226,7 +234,7 @@
     const navDetails = document.querySelector(".sidebar details");
     const compact = matchMedia("(max-width:760px)");
     function adapt() {
-      navDetails.open = !compact.matches;
+      if (navDetails) navDetails.open = !compact.matches;
     }
     adapt();
     compact.addEventListener("change", adapt);
