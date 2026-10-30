@@ -4,3 +4,9 @@
     --green: #174c4b;
   }
 }
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Logo trafia na samą górę, h1 na sam dół */
+  height: 100%; /* LUB np. min-height: 500px / 100vh */
+}

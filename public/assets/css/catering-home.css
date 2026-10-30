@@ -16,7 +16,7 @@
     margin: 2px 0 0;
   }
   .brand.home img {
-    width: 235px;
+    width: 350px;
     max-width: 100%;
     height: auto;
     display: block;
@@ -35,7 +35,7 @@
     margin: 8px 0 26px;
   }
   .hero h1 {
-    font-size: 32px;
+    font-size: 35px;
   }
   .hero-photo {
     max-height: 340px;
@@ -286,4 +286,10 @@
       font-size: 24px;
     }
   }
+}
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Logo trafia na samą górę, h1 na sam dół */
+  height: 100%; /* LUB np. min-height: 500px / 100vh */
 }
