@@ -1,74 +1,12 @@
 (() => {
-  const sidebar = document.querySelector(".brand-sidebar");
-  if (!sidebar) return;
-
-  const links = sidebar.querySelectorAll(".brand-nav__link");
-
-  const offers = {
-    "lunch-cafe": "#174C4B",
-    "catering-home": "#A43827",
-    "catering-business": "#203E70",
-    events: "#1B5B44",
-    celeb: "#732B46",
-    "brick-hall": "#353732",
-  };
-
-  // Rozpoznaje zarówno katalog, np. /catering-home/,
-  // jak i dotychczasowy adres oferta.html?oferta=events.
-  function getOffer(url) {
-    const queryOffer = url.searchParams.get("oferta");
-
-    if (
-      queryOffer &&
-      Object.prototype.hasOwnProperty.call(offers, queryOffer)
-    ) {
-      return queryOffer;
-    }
-
-    const segments = url.pathname.split("/").filter(Boolean);
-
-    return (
-      segments.findLast((segment) =>
-        Object.prototype.hasOwnProperty.call(offers, segment),
-      ) || null
-    );
-  }
-
-  function tint(hex, strength) {
-    const channels = hex
-      .match(/[a-f\d]{2}/gi)
-      .map((value) => parseInt(value, 16));
-
-    // Mieszamy kolor marki z kremowym tłem #F5F0E6.
-    const paper = [245, 240, 230];
-
-    const mixed = channels.map((channel, index) =>
-      Math.round(paper[index] * (1 - strength) + channel * strength),
-    );
-
-    return `rgb(${mixed.join(", ")})`;
-  }
-
-  const currentOffer = getOffer(new URL(window.location.href));
-
-  links.forEach((link) => {
-    const targetOffer = getOffer(
-      new URL(link.getAttribute("href"), document.baseURI),
-    );
-
-    const color = offers[targetOffer];
-
-    link.removeAttribute("aria-current");
-
-    if (!color) return;
-
-    // Każdy kafelek otrzymuje własny kolor marki.
-    link.style.setProperty("--brand-accent", color);
-    link.style.setProperty("--brand-tint", tint(color, 0.1));
-    link.style.setProperty("--brand-border", tint(color, 0.4));
-
-    if (currentOffer && targetOffer === currentOffer) {
-      link.setAttribute("aria-current", "page");
-    }
-  });
+function init() {
+ const root=document.querySelector('.brand-sidebar'); if(!root) return;
+ const colors={'lunch-cafe':'#174C4B','catering-home':'#A43827','catering-business':'#203E70','events':'#1B5B44','celeb':'#732B46','brick-hall':'#353732'};
+ const has=k=>Object.prototype.hasOwnProperty.call(colors,k);
+ function key(u){const q=u.searchParams.get('oferta');if(has(q))return q;return u.pathname.split('/').reverse().find(has)||null;}
+ function tint(hex,t){const p=[245,240,230];return 'rgb('+hex.match(/[a-f\d]{2}/gi).map((x,i)=>Math.round(p[i]*(1-t)+parseInt(x,16)*t)).join(', ')+')';}
+ const current=key(new URL(location.href)) || (document.documentElement.classList.contains('page-offer')?'lunch-cafe':null);
+ root.querySelectorAll('.brand-nav__link').forEach(a=>{const k=key(new URL(a.getAttribute('href'),document.baseURI));a.removeAttribute('aria-current');if(!k)return;const c=colors[k];a.style.setProperty('--brand-accent',c);a.style.setProperty('--brand-tint',tint(c,.10));a.style.setProperty('--brand-border',tint(c,.40));if(k===current)a.setAttribute('aria-current','page');});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
