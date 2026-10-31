@@ -18,7 +18,7 @@ html.page-inner .brand-sidebar {
 html.page-inner .brand-sidebar nav {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 8px;
+  gap: 2px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -49,7 +49,7 @@ html.page-inner .brand-sidebar nav > a.brand-nav__home {
   text-transform: none;
   text-decoration: none;
   transform: none;
-  transition: color .18s ease;
+  transition: color 0.18s ease;
 }
 html.page-inner .brand-sidebar nav > a.brand-nav__link::before,
 html.page-inner .brand-sidebar nav > a.brand-nav__link::after {
@@ -77,7 +77,9 @@ html.page-inner .brand-sidebar nav > a.brand-nav__link:focus-visible {
   }
 }
 @media (max-width: 900px) {
-  html.page-inner .layout { display: block; }
+  html.page-inner .layout {
+    display: block;
+  }
   html.page-inner .brand-sidebar {
     position: static;
     max-height: none;
@@ -94,7 +96,9 @@ html.page-inner .brand-sidebar nav > a.brand-nav__link:focus-visible {
   }
 }
 @media (max-width: 420px) {
-  html.page-inner .brand-sidebar nav { grid-template-columns: 1fr; }
+  html.page-inner .brand-sidebar nav {
+    grid-template-columns: 1fr;
+  }
   html.page-inner .brand-sidebar nav > a.brand-nav__link {
     min-height: 56px;
     padding: 4px 8px;
@@ -102,5 +106,7 @@ html.page-inner .brand-sidebar nav > a.brand-nav__link:focus-visible {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html.page-inner .brand-sidebar nav > a.brand-nav__link { transition: none; }
+  html.page-inner .brand-sidebar nav > a.brand-nav__link {
+    transition: none;
+  }
 }

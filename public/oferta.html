@@ -1,7 +1,6 @@
-<!DOCTYPE html>
+<!doctype html>
 <html class="page-inner page-offer" lang="pl">
-
-<head>
+  <head>
     <meta charset="utf-8" />
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <title>Diner — oferta</title>
@@ -10,62 +9,116 @@
     <link href="assets/css/oferta.css" rel="stylesheet" />
     <script defer="True" src="assets/js/oferta.js"></script>
     <script defer="True" src="assets/js/sidebar.js"></script>
-</head>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      sizes="any"
+      href="assets/svg/Diner-01-v4.svg"
+    />
 
-<body>
+    <!-- Biała ikona dla ciemnego motywu -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      sizes="any"
+      href="assets/svg/Diner-01-v4-bialy.svg"
+      media="(prefers-color-scheme: dark)"
+    />
+  </head>
+
+  <body>
     <header class="site-header">
-        <a aria-label="Diner — strona główna" class="identity" href="index.html"><img
-                alt="Diner Bistro &amp; Catering — dotychczasowe logo" class="legacy"
-                src="assets/images/Logo_kolo.png" /><span aria-hidden="true" class="identity-rule"></span><img
-                alt="Diner" class="master" src="assets/svg/Diner-Olsztyn-Nagorki.png" /></a>
-        <div class="quick-contact">
-            <span>Co dziś na obiad?</span><a href="tel:+48895237562">89 523 75 62</a>
-        </div>
-        <a class="contact-link" href="#contact">Kontakt </a>
+      <a aria-label="Diner — strona główna" class="identity" href="index.html"
+        ><img
+          alt="Diner Bistro &amp; Catering — dotychczasowe logo"
+          class="legacy"
+          src="assets/images/Logo_kolo.png" /><span
+          aria-hidden="true"
+          class="identity-rule"
+        ></span
+        ><img
+          alt="Diner"
+          class="master"
+          src="assets/svg/Diner-Olsztyn-Nagorki.png"
+      /></a>
+      <div class="quick-contact">
+        <span>Co dziś na obiad?</span
+        ><a href="tel:+48895237562">89 523 75 62</a>
+      </div>
+      <a class="contact-link" href="#contact">Kontakt </a>
     </header>
     <div class="layout">
-        <aside class="sidebar brand-sidebar">
-            <nav aria-label="Oferta Diner">
-                <a class="brand-nav__link brand-nav__home" href="index.html" style="--brand-accent:#353732">← Strona
-                    główna</a>
-                <a class="brand-nav__link" href="lunch-cafe/index.html" style="--brand-accent:#174c4b">Diner lunch
-                    &amp; cafe</a>
-                <a class="brand-nav__link" href="catering-home/index.html" style="--brand-accent:#a43827">Diner
-                    Catering Home</a>
-                <a class="brand-nav__link" href="oferta.html?oferta=catering-business"
-                    style="--brand-accent:#203e70">Diner Catering Business</a>
-                <a class="brand-nav__link" href="oferta.html?oferta=events" style="--brand-accent:#1b5b44">Diner
-                    Events</a>
-                <a class="brand-nav__link" href="oferta.html?oferta=celeb" style="--brand-accent:#732b46">Diner
-                    Celeb</a>
-                <a class="brand-nav__link" href="oferta.html?oferta=brick-hall" style="--brand-accent:#353732">Brick
-                    Hall by Diner</a>
-            </nav>
-        </aside>
-        <main class="offer-page"><a href="index.html">← Wszystkie oferty Diner</a>
-            <h1 id="name"></h1>
-            <h2 id="sub"></h2>
-            <p id="description"></p><a class="phone" id="phone"></a>
-            <p>ul. Mieczysława Orłowicza 4, Olsztyn</p>
-        </main>
+      <aside class="sidebar brand-sidebar">
+        <nav aria-label="Oferta Diner">
+          <a
+            class="brand-nav__link brand-nav__home"
+            href="index.html"
+            style="--brand-accent: #353732"
+            >← Strona główna</a
+          >
+          <a
+            class="brand-nav__link"
+            href="lunch-cafe/index.html"
+            style="--brand-accent: #174c4b"
+            >Diner lunch &amp; cafe</a
+          >
+          <a
+            class="brand-nav__link"
+            href="catering-home/index.html"
+            style="--brand-accent: #a43827"
+            >Diner Catering Home</a
+          >
+          <a
+            class="brand-nav__link"
+            href="oferta.html?oferta=catering-business"
+            style="--brand-accent: #203e70"
+            >Diner Catering Business</a
+          >
+          <a
+            class="brand-nav__link"
+            href="oferta.html?oferta=events"
+            style="--brand-accent: #1b5b44"
+            >Diner Events</a
+          >
+          <a
+            class="brand-nav__link"
+            href="oferta.html?oferta=celeb"
+            style="--brand-accent: #732b46"
+            >Diner Celeb</a
+          >
+          <a
+            class="brand-nav__link"
+            href="oferta.html?oferta=brick-hall"
+            style="--brand-accent: #353732"
+            >Brick Hall by Diner</a
+          >
+        </nav>
+      </aside>
+      <main class="offer-page">
+        <a href="index.html">← Wszystkie oferty Diner</a>
+        <h1 id="name"></h1>
+        <h2 id="sub"></h2>
+        <p id="description"></p>
+        <a class="phone" id="phone"></a>
+        <p>ul. Mieczysława Orłowicza 4, Olsztyn</p>
+      </main>
     </div>
     <footer class="site-footer" id="contact">
-        <div>
-            <b>Diner Bistro &amp; Catering</b>
-            <p>ul. Mieczysława Orłowicza 4, Olsztyn</p>
-            <a href="mailto:diner@dinerbistro.pl">diner@dinerbistro.pl</a>
-        </div>
-        <div>
-            Bistro · co dziś na obiad<a class="phone" href="tel:+48895237562">
-                89 523 75 62
-            </a>
-        </div>
-        <div>
-            Catering i wynajem<a class="phone" href="tel:+48517915807">
-                517 915 807
-            </a>
-        </div>
+      <div>
+        <b>Diner Bistro &amp; Catering</b>
+        <p>ul. Mieczysława Orłowicza 4, Olsztyn</p>
+        <a href="mailto:diner@dinerbistro.pl">diner@dinerbistro.pl</a>
+      </div>
+      <div>
+        Bistro · co dziś na obiad<a class="phone" href="tel:+48895237562">
+          89 523 75 62
+        </a>
+      </div>
+      <div>
+        Catering i wynajem<a class="phone" href="tel:+48517915807">
+          517 915 807
+        </a>
+      </div>
     </footer>
-</body>
-
+  </body>
 </html>
