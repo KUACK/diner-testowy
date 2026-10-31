@@ -148,10 +148,6 @@
     transform 0.25s ease,
     box-shadow 0.25s ease,
     background 0.25s ease;
-  padding: 18px 24px;
-
-  border: 1px solid rgb(255 255 255 / 12%);
-  border-radius: 16px;
 }
 
 :where(html.page-inner) .primary span {
@@ -579,5 +575,81 @@ main .hero .hero-photo {
   main .hero .brand.home img {
     max-width: 320px;
     max-height: 140px;
+  }
+}
+
+/* Przyciski „Menu Dnia" i telefon: ten sam kształt co w Catering Home (kolory bez zmian). */
+main .today .menu-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  min-width: 0;
+  padding: 0;
+}
+main .today .primary {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 6px;
+  grid-row: auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 76px;
+  padding: 18px 24px;
+  border-radius: 16px;
+  line-height: 1.4;
+  text-align: center;
+}
+main .today .primary span {
+  font-size: 15px;
+  font-weight: 400;
+}
+main .today .call {
+  display: block;
+  align-self: stretch; /* nadpisuje wcześniejsze .call { align-self: center } */
+  width: 100%;
+  grid-row: auto;
+  margin: 0;
+  padding: 16px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+main .today .call strong {
+  display: block;
+  margin: 6px 0 0;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+/* Linki „Zamów obiad…" i „Poznaj obiady z dostawą…" jako owalne przyciski (zielony motyw). */
+main .text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  max-width: 100%;
+  padding: 11px 24px;
+  background: #e3ece8;
+  border: 1.5px solid var(--green);
+  border-radius: 999px;
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  main .text-link:hover {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff8ec;
+    text-decoration: none;
   }
 }
