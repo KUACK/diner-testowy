@@ -110,3 +110,61 @@ html.page-inner .brand-sidebar nav > a.brand-nav__link:focus-visible {
     transition: none;
   }
 }
+
+/* ===== TELEFON / TABLET: panel zwinięty pod przycisk „Menu" ===== */
+html.page-inner .brand-sidebar__toggle {
+  display: none; /* na komputerze panel jest zawsze rozwinięty */
+}
+@media (max-width: 900px) {
+  html.page-inner .brand-sidebar__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #171717;
+    font-family: "Lato", "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
+  }
+  html.page-inner .brand-sidebar.is-open .brand-sidebar__toggle {
+    color: var(--brand-accent, #174c4b);
+  }
+  html.page-inner .brand-sidebar__toggle:focus-visible {
+    outline: 2px solid var(--brand-accent, #174c4b);
+    outline-offset: 2px;
+  }
+  html.page-inner .brand-sidebar__icon {
+    width: 9px;
+    height: 9px;
+    margin: -4px 4px 0 0;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+  html.page-inner .brand-sidebar.is-open .brand-sidebar__icon {
+    margin-top: 4px;
+    transform: rotate(-135deg);
+  }
+  html.page-inner .brand-sidebar.is-collapsible nav {
+    display: none;
+  }
+  html.page-inner .brand-sidebar.is-collapsible.is-open nav {
+    display: grid;
+    margin-top: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.page-inner .brand-sidebar__icon {
+    transition: none;
+  }
+}

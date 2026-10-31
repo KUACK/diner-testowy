@@ -1261,3 +1261,43 @@
     font-size: 21px;
   }
 }
+/* ===== NAGŁÓWEK NA TELEFONIE (wklej na samym końcu common.css) =====
+   Wiersz 1: logo. Wiersz 2: telefon + „Kontakt" obok siebie. */
+@media (max-width: 600px) {
+  .site-header {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 0;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    gap: 12px;
+  }
+  .site-header .identity {
+    flex: 0 0 100%;
+  }
+  .site-header .quick-contact {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-left: 0;
+  }
+  .site-header .quick-contact a {
+    width: 100%;
+  }
+  .site-header .contact-link {
+    flex: 0 0 auto;
+    display: inline-flex;
+  }
+}
+/* ===== HERO NA TELEFONIE (wklej na końcu common.css, pod blokiem nagłówka) =====
+   Logo i napis H1 jedno pod drugim, bez rozpychającej przerwy. Działa na lunch & cafe i Catering Home. */
+@media (max-width: 760px) {
+  html.page-inner main .hero {
+    --hero-height: auto;
+    height: auto;
+    grid-template-rows: auto 260px;
+  }
+  html.page-inner main .hero .hero-copy {
+    justify-content: flex-start;
+    gap: 20px;
+  }
+}
