@@ -293,3 +293,646 @@
   justify-content: space-between; /* Logo trafia na samą górę, h1 na sam dół */
   height: 100%; /* LUB np. min-height: 500px / 100vh */
 }
+/* ===== CATERING HOME — ODŚWIEŻENIE MAIN ===== */
+
+main {
+  --catering: #a43827;
+  --catering-dark: #7d291e;
+  --catering-cream: #fff8ee;
+  --catering-border: #dfcfc1;
+
+  min-width: 0;
+}
+
+/* HERO */
+
+main .hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: stretch;
+  min-height: 420px;
+  background:
+    radial-gradient(circle at 10% 0%, rgb(255 255 255 / 12%), transparent 55%),
+    linear-gradient(135deg, #ad402d, #802b20);
+  color: var(--catering-cream);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 22px 50px rgb(125 41 30 / 16%);
+}
+
+main .hero .hero-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 36px;
+
+  min-width: 0;
+  height: auto;
+  padding: 40px 32px;
+}
+
+main .hero .brand.home {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+main .hero .brand.home img {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  max-height: none;
+  margin: 0;
+
+  object-fit: contain;
+  object-position: left top;
+  transform: none;
+}
+
+main .hero h1 {
+  margin: 0;
+  color: var(--catering-cream);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.8px;
+}
+
+main .hero .hero-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  max-height: none;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* TYPOGRAFIA */
+
+main h2 {
+  margin: 0 0 20px;
+  color: var(--catering);
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.7px;
+  text-wrap: balance;
+}
+
+main h3 {
+  line-height: 1.25;
+}
+
+main p {
+  line-height: 1.75;
+}
+
+main .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+
+  color: #8a5948;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 1.8px;
+}
+
+main .eyebrow::before {
+  content: "";
+  flex: 0 0 24px;
+  height: 2px;
+  background: #bd8a56;
+  border-radius: 2px;
+}
+
+/* MENU DNIA */
+
+main .today {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 36px;
+  padding: 44px 0;
+  border-bottom: 1px solid var(--catering-border);
+}
+
+main .today h2 {
+  font-size: clamp(28px, 2.8vw, 38px);
+}
+
+main .today p {
+  font-size: 16px;
+}
+
+main .today .menu-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  min-width: 0;
+  padding: 0;
+}
+
+main .primary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 76px;
+  padding: 18px 24px;
+
+  background: linear-gradient(135deg, #ad402d, #872d20);
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 16px;
+  color: var(--catering-cream);
+
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgb(125 41 30 / 16%);
+}
+
+main .primary span {
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+main .today .call {
+  display: block;
+  margin: 0;
+  padding: 16px;
+
+  background: rgb(255 255 255 / 45%);
+  border: 1px solid var(--catering-border);
+  border-radius: 16px;
+
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+main .today .call strong {
+  display: block;
+  margin: 6px 0 0;
+  color: var(--catering);
+  font-size: 23px;
+  font-weight: 700;
+}
+
+/* WPROWADZENIE I ABONAMENT */
+
+main .home-intro {
+  max-width: 780px;
+  padding: 36px 0 24px;
+}
+
+main .subscription {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: start;
+  gap: 32px;
+  margin: 0 0 52px;
+  padding: 36px;
+
+  background:
+    radial-gradient(circle at 0% 0%, rgb(164 56 39 / 8%), transparent 55%),
+    #eee5d9;
+  border: 1px solid var(--catering-border);
+  border-radius: 22px;
+}
+
+main .subscription h2 {
+  font-size: clamp(27px, 2.6vw, 35px);
+}
+
+main .subscription p:last-child {
+  margin-bottom: 0;
+}
+
+/* SPOTKANIA, GRILL, SALA */
+
+main .feature {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 36px;
+}
+
+main .feature > *,
+main .subscription > *,
+main .home-cake > *,
+main .visit > * {
+  min-width: 0;
+}
+
+main .feature img,
+main .home-cake .cake-picture img {
+  display: block;
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 16px 36px rgb(62 40 29 / 12%);
+}
+
+main .gathering .reading {
+  max-width: 800px;
+  margin-top: 28px;
+}
+
+main .sushi {
+  max-width: none;
+  margin: 32px 0 44px;
+  padding: 24px 28px;
+
+  background: #efe5d9;
+  border: 1px solid var(--catering-border);
+  border-left: 4px solid var(--catering);
+  border-radius: 0 18px 18px 0;
+}
+
+main .sushi h3 {
+  color: var(--catering);
+}
+
+main .sushi p:last-child {
+  margin-bottom: 0;
+}
+
+main .grill {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--catering-border);
+}
+
+main .venue {
+  grid-template-columns: 0.9fr 1.1fr;
+  padding: 48px 0;
+}
+
+/* WYPIEKI */
+
+main .home-cake {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: start;
+  gap: 32px;
+  margin: 0;
+  padding: 32px;
+
+  background: linear-gradient(145deg, #f3eadf, #eae0d2);
+  border: 1px solid var(--catering-border);
+  border-radius: 24px;
+}
+
+main .home-cake .cake-picture,
+main .home-cake > div:nth-child(2) {
+  padding: 0;
+}
+
+main .home-cake .cake-picture img {
+  height: 380px;
+}
+
+main .home-cake h2 {
+  font-size: clamp(27px, 2.5vw, 35px);
+}
+
+/* LINKI */
+
+main .text-link {
+  display: inline-block;
+  max-width: 100%;
+  padding-bottom: 5px;
+
+  color: var(--catering);
+  border-bottom: 2px solid #c49372;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+main a:focus-visible {
+  outline: 3px solid #bd8a56;
+  outline-offset: 5px;
+}
+
+/* KONTAKT */
+
+main .visit {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 36px;
+  margin-top: 12px;
+  padding: 40px;
+
+  background:
+    radial-gradient(circle at 100% 0%, rgb(255 214 165 / 13%), transparent 55%),
+    linear-gradient(135deg, #a43827, #76271d);
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 24px;
+  color: var(--catering-cream);
+  box-shadow: 0 20px 44px rgb(125 41 30 / 16%);
+}
+
+main .visit h2,
+main .visit h3,
+main .visit a {
+  color: var(--catering-cream);
+}
+
+main .visit .eyebrow {
+  color: #f0d1bd;
+}
+
+main .visit .eyebrow::before {
+  background: #e0b88b;
+}
+
+main .contact-phone {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgb(255 255 255 / 35%);
+
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+main .hours {
+  padding-top: 0;
+}
+
+main .hours dl > div {
+  gap: 16px;
+  padding: 13px 0;
+  border-color: rgb(255 255 255 / 20%);
+}
+
+main .farewell {
+  max-width: 800px;
+  margin-top: 44px;
+  padding-top: 28px;
+  border-color: var(--catering-border);
+}
+
+/* HOVERY — TYLKO NA URZĄDZENIACH Z KURSOREM */
+
+@media (hover: hover) {
+  main .primary:hover {
+    background: var(--catering-dark);
+    box-shadow: 0 14px 30px rgb(125 41 30 / 22%);
+    text-decoration: none;
+  }
+
+  main .call:hover {
+    background: #fff8ee;
+    text-decoration: none;
+  }
+
+  main .text-link:hover {
+    border-color: var(--catering);
+    text-decoration: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main .primary,
+  main .call,
+  main .text-link {
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+}
+
+/* TABLET I WĘŻSZA KOLUMNA TREŚCI */
+
+@media (max-width: 1100px) {
+  main .hero {
+    grid-template-columns: 1fr 1fr;
+    min-height: 360px;
+  }
+
+  main .hero .hero-copy {
+    gap: 28px;
+    padding: 32px 24px;
+  }
+
+  main .hero .hero-photo {
+    min-height: 360px;
+  }
+
+  main .today,
+  main .subscription {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  main .feature,
+  main .home-cake,
+  main .venue {
+    gap: 24px;
+  }
+
+  main .home-cake {
+    padding: 24px;
+  }
+
+  main .visit {
+    grid-template-columns: 1fr;
+    padding: 32px;
+  }
+}
+
+/* TELEFON */
+
+@media (max-width: 760px) {
+  main .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    border-radius: 20px;
+  }
+
+  main .hero .hero-copy {
+    padding: 32px 24px;
+    gap: 28px;
+  }
+
+  main .hero .brand.home img {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  main .hero h1 {
+    font-size: 38px;
+  }
+
+  main .hero .hero-photo {
+    height: 260px;
+    min-height: 0;
+    max-height: none;
+  }
+
+  main .today {
+    padding: 32px 0;
+  }
+
+  main .home-intro {
+    padding: 28px 0 16px;
+  }
+
+  main .subscription {
+    margin-bottom: 36px;
+    padding: 24px;
+    border-radius: 18px;
+  }
+
+  main .feature,
+  main .home-cake,
+  main .venue {
+    grid-template-columns: 1fr;
+  }
+
+  main .gathering .feature img {
+    order: 2;
+  }
+
+  main .feature img,
+  main .home-cake .cake-picture img {
+    height: 260px;
+    border-radius: 16px;
+  }
+
+  main .home-cake {
+    padding: 24px;
+    border-radius: 20px;
+  }
+
+  main .sushi {
+    padding: 20px;
+    margin: 28px 0 36px;
+  }
+
+  main .grill,
+  main .venue {
+    padding: 36px 0;
+  }
+
+  main .visit {
+    padding: 28px 24px;
+    gap: 28px;
+    border-radius: 20px;
+  }
+
+  main .hours dl > div {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+
+  main .farewell {
+    margin-top: 32px;
+  }
+}
+
+/* Wspolne wymiary hero: Catering i Lunch Cafe. */
+main .hero {
+  --hero-height: 420px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: var(--hero-height);
+  min-height: 0;
+  box-sizing: border-box;
+  align-items: stretch;
+}
+main .hero .hero-copy {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+  padding: 40px 32px;
+  gap: 28px;
+}
+main .hero .brand.home {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+main .hero .lunch-logo,
+main .hero .brand.home img {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  max-height: 180px;
+  margin: 0;
+  object-fit: contain;
+  object-position: left top;
+  flex: 0 1 auto;
+  min-height: 0;
+}
+main .hero h1 {
+  margin: 0;
+  font-size: 38px;
+  line-height: 1.12;
+  letter-spacing: -0.8px;
+  flex-shrink: 0;
+}
+main .hero .hero-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  max-height: none;
+  object-fit: cover;
+}
+@media (max-width: 1100px) {
+  main .hero {
+    --hero-height: 360px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  main .hero .hero-copy {
+    padding: 32px 24px;
+    gap: 24px;
+  }
+  main .hero .lunch-logo,
+  main .hero .brand.home img {
+    max-height: 150px;
+  }
+  main .hero h1 { font-size: 32px; }
+}
+@media (max-width: 760px) {
+  main .hero {
+    --hero-height: 580px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 320px 260px;
+  }
+  main .hero .hero-copy { padding: 32px 24px; }
+  main .hero .lunch-logo,
+  main .hero .brand.home img {
+    max-width: 320px;
+    max-height: 140px;
+  }
+}

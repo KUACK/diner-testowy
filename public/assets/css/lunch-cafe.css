@@ -10,3 +10,566 @@
   justify-content: space-between; /* Logo trafia na samą górę, h1 na sam dół */
   height: 100%; /* LUB np. min-height: 500px / 100vh */
 }
+/* ===== ULEPSZONY STYL <main> — Diner Lunch & Cafe ===== */
+
+:where(html.page-inner) main {
+  padding: 0 4px;
+}
+
+/* HERO */
+:where(html.page-inner) .hero {
+  position: relative;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 460px;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 60px rgb(23 76 75 / 16%),
+    0 6px 18px rgb(23 76 75 / 8%);
+}
+
+:where(html.page-inner) .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 18%, rgb(255 255 255 / 10%), transparent 42%),
+    linear-gradient(
+      120deg,
+      rgb(23 76 75 / 88%) 8%,
+      rgb(23 76 75 / 35%) 62%,
+      transparent 100%
+    );
+  pointer-events: none;
+}
+
+:where(html.page-inner) .hero-copy {
+  position: relative;
+  z-index: 2;
+  padding: 48px 52px;
+}
+
+:where(html.page-inner) .lunch-logo {
+  height: 350px;
+  filter: drop-shadow(0 8px 18px rgb(0 0 0 / 18%));
+}
+
+:where(html.page-inner) .hero h1 {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -1.4px;
+  line-height: 1.04;
+  text-shadow: 0 10px 28px rgb(0 0 0 / 22%);
+}
+
+:where(html.page-inner) .hero-photo {
+  position: relative;
+  z-index: 1;
+  min-height: 460px;
+  transform: scale(1.02);
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:where(html.page-inner) .hero:hover .hero-photo {
+  transform: scale(1.07);
+}
+
+/* SEKCJE */
+:where(html.page-inner) .today,
+:where(html.page-inner) .story,
+:where(html.page-inner) .breakfast,
+:where(html.page-inner) .delivery {
+  padding: 58px 0;
+}
+
+:where(html.page-inner) .today {
+  align-items: center;
+  gap: 48px;
+  border-bottom: 0;
+}
+
+:where(html.page-inner) .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  color: #7d8a7e;
+  margin-bottom: 16px;
+}
+
+:where(html.page-inner) .eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: #b58e4d;
+}
+
+:where(html.page-inner) h2 {
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.9px;
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+:where(html.page-inner) .today p,
+:where(html.page-inner) .story p,
+:where(html.page-inner) .cake p,
+:where(html.page-inner) .breakfast p,
+:where(html.page-inner) .delivery p {
+  font-size: 17px;
+  line-height: 1.75;
+  color: #4b514b;
+}
+
+/* PRZYCISKI */
+:where(html.page-inner) .primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: auto;
+  min-width: 260px;
+  padding: 17px 30px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1d5f5d, #174c4b 55%, #123d3c);
+  color: #fff8ec;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  box-shadow:
+    0 14px 30px rgb(23 76 75 / 25%),
+    inset 0 1px 0 rgb(255 255 255 / 16%);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+:where(html.page-inner) .primary span {
+  display: inline;
+  font-size: 15px;
+  font-weight: 400;
+  opacity: 0.92;
+}
+
+:where(html.page-inner) .primary:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #226b68, #174c4b);
+  box-shadow:
+    0 20px 42px rgb(23 76 75 / 32%),
+    inset 0 1px 0 rgb(255 255 255 / 20%);
+  text-decoration: none;
+}
+
+:where(html.page-inner) .call {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 8px;
+  padding: 10px 18px;
+  border: 1px solid rgb(23 76 75 / 22%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 55%);
+  font-size: 14px;
+  color: #3c443d;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+:where(html.page-inner) .call:hover {
+  background: #fff;
+  border-color: rgb(23 76 75 / 40%);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+:where(html.page-inner) .call strong {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+/* ZDJĘCIA */
+:where(html.page-inner) .lunch-photo,
+:where(html.page-inner) .cake-picture img {
+  border-radius: 20px;
+  box-shadow:
+    0 22px 48px rgb(48 51 47 / 16%),
+    0 4px 14px rgb(48 51 47 / 8%);
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+:where(html.page-inner) .lunch-photo {
+  height: 340px;
+}
+
+:where(html.page-inner) .cake-picture img {
+  height: 430px;
+}
+
+:where(html.page-inner) .lunch-photo:hover,
+:where(html.page-inner) .cake-picture img:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 30px 60px rgb(48 51 47 / 20%),
+    0 8px 20px rgb(48 51 47 / 10%);
+}
+
+/* CAKE */
+:where(html.page-inner) .cake {
+  margin: 34px -4px;
+  padding: 44px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 88% 8%, rgb(181 142 77 / 14%), transparent 34%),
+    linear-gradient(160deg, #f7f2e7, #ece5d6);
+  box-shadow: inset 0 0 0 1px rgb(216 210 198 / 70%);
+}
+
+:where(html.page-inner) .cake .cake-line {
+  margin-top: 34px;
+  padding-top: 30px;
+  border-top: 1px solid rgb(23 76 75 / 15%);
+  font-size: 27px;
+}
+
+:where(html.page-inner) .cake-line em {
+  font-size: 30px;
+  color: #9a7434;
+}
+
+/* DELIVERY / CROSS-LINK */
+:where(html.page-inner) .home-crosslink {
+  padding: 30px 34px;
+  border: 1px solid rgb(23 76 75 / 12%);
+  border-left: 4px solid var(--green);
+  border-radius: 18px;
+  background: rgb(255 255 255 / 60%);
+  box-shadow: 0 14px 34px rgb(48 51 47 / 7%);
+}
+
+:where(html.page-inner) .text-link {
+  padding-bottom: 5px;
+  border-bottom: 2px solid rgb(181 142 77 / 55%);
+  font-weight: 700;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+:where(html.page-inner) .text-link:hover {
+  color: #0f3a39;
+  border-color: #b58e4d;
+  text-decoration: none;
+}
+
+/* VISIT */
+:where(html.page-inner) .visit {
+  position: relative;
+  margin-top: 20px;
+  padding: 52px;
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 15%, rgb(181 142 77 / 22%), transparent 38%),
+    linear-gradient(135deg, #174c4b, #103a39);
+  box-shadow: 0 26px 60px rgb(23 76 75 / 22%);
+}
+
+:where(html.page-inner) .visit::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+:where(html.page-inner) .visit h2 {
+  font-size: clamp(28px, 3vw, 38px);
+}
+
+:where(html.page-inner) .visit .route {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 11px 20px;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 10%);
+  color: #fff8ec;
+  font-weight: 700;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+:where(html.page-inner) .visit .route:hover {
+  background: rgb(255 255 255 / 20%);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+:where(html.page-inner) .visit .goodbye {
+  font-size: 24px;
+  color: #f3e8cf;
+}
+
+:where(html.page-inner) .hours dl > div {
+  border-bottom-color: rgb(255 255 255 / 16%);
+  padding: 13px 0;
+}
+
+:where(html.page-inner) .hours dt {
+  color: #d8e2d8;
+}
+
+/* DELICATE ANIMACJA SEKCJI */
+@media (prefers-reduced-motion: no-preference) {
+  :where(html.page-inner) main > section {
+    animation: dinerFade 0.7s ease both;
+  }
+
+  :where(html.page-inner) main > section:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  :where(html.page-inner) main > section:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  :where(html.page-inner) main > section:nth-child(4) {
+    animation-delay: 0.18s;
+  }
+}
+
+@keyframes dinerFade {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  :where(html.page-inner) .hero,
+  :where(html.page-inner) .hero-photo {
+    min-height: 380px;
+  }
+
+  :where(html.page-inner) .hero {
+    grid-template-columns: 1fr;
+  }
+
+  :where(html.page-inner) .hero-copy {
+    padding: 34px 26px;
+  }
+
+  :where(html.page-inner) .hero-photo {
+    height: 300px;
+  }
+
+  :where(html.page-inner) .today,
+  :where(html.page-inner) .story-opening,
+  :where(html.page-inner) .delivery {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  :where(html.page-inner) .cake {
+    grid-template-columns: 1fr;
+    padding: 28px 22px;
+  }
+
+  :where(html.page-inner) .cake-picture img {
+    height: 300px;
+  }
+
+  :where(html.page-inner) .visit {
+    padding: 32px 24px;
+  }
+}
+/* Większe logo SVG w hero */
+:where(html.page-inner) .lunch-logo {
+  width: min(340px, 70%);
+  height: auto;
+  margin-bottom: 28px;
+}
+
+/* Nagłówek hero: 38px */
+:where(html.page-inner) .hero h1 {
+  font-size: 38px;
+  line-height: 1.12;
+  letter-spacing: -0.8px;
+}
+
+@media (max-width: 900px) {
+  :where(html.page-inner) .lunch-logo {
+    width: min(250px, 72%);
+  }
+
+  :where(html.page-inner) .hero h1 {
+    font-size: 32px;
+  }
+}
+.lunch-logo {
+  height: 350px;
+}
+:where(html.page-inner) .lunch-logo {
+  width: 320px; /* zwiększaj tę wartość */
+  height: auto; /* ważne: nie wymuszaj wysokości */
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+  display: block;
+  margin-bottom: 28px;
+}
+:where(html.page-inner) .lunch-logo {
+  width: 700px;
+  height: 322px; /* zachowuje mniej więcej proporcje 180:83 */
+  object-fit: contain;
+}
+/* Logo bez sztucznie wysokiej ramki */
+:where(html.page-inner) .hero .lunch-logo {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  max-height: none;
+  flex: 0 0 auto;
+
+  margin: 0;
+  transform: none;
+  object-fit: contain;
+  object-position: left top;
+}
+
+/* Kontrolowany odstęp między logo a napisem */
+:where(html.page-inner) .hero .hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 36px;
+  height: auto;
+  min-width: 0;
+  padding: 40px 32px;
+}
+
+/* Napis pod logo */
+:where(html.page-inner) .hero h1 {
+  margin: 0;
+  font-size: 38px;
+  line-height: 1.12;
+  letter-spacing: -0.8px;
+}
+.call {
+  align-self: center;
+}
+.menu-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cake-picture {
+  align-self: center;
+}
+
+/* Wspolne wymiary hero: Catering i Lunch Cafe. */
+main .hero {
+  --hero-height: 420px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: var(--hero-height);
+  min-height: 0;
+  box-sizing: border-box;
+  align-items: stretch;
+}
+main .hero .hero-copy {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+  padding: 40px 32px;
+  gap: 28px;
+}
+main .hero .brand.home {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+main .hero .lunch-logo,
+main .hero .brand.home img {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  max-height: 180px;
+  margin: 0;
+  object-fit: contain;
+  object-position: left top;
+  flex: 0 1 auto;
+  min-height: 0;
+}
+main .hero h1 {
+  margin: 0;
+  font-size: 38px;
+  line-height: 1.12;
+  letter-spacing: -0.8px;
+  flex-shrink: 0;
+}
+main .hero .hero-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  max-height: none;
+  object-fit: cover;
+}
+@media (max-width: 1100px) {
+  main .hero {
+    --hero-height: 360px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  main .hero .hero-copy {
+    padding: 32px 24px;
+    gap: 24px;
+  }
+  main .hero .lunch-logo,
+  main .hero .brand.home img {
+    max-height: 150px;
+  }
+  main .hero h1 { font-size: 32px; }
+}
+@media (max-width: 760px) {
+  main .hero {
+    --hero-height: 580px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 320px 260px;
+  }
+  main .hero .hero-copy { padding: 32px 24px; }
+  main .hero .lunch-logo,
+  main .hero .brand.home img {
+    max-width: 320px;
+    max-height: 140px;
+  }
+}
